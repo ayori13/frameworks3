@@ -1,0 +1,43 @@
+services:
+  # --- 1. База данных (Postgres) ---
+  db:
+    image: postgres:15-alpine
+    container_name: iss_db
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: password
+      POSTGRES_DB: iss_data
+    ports:
+      - "5432:5432"
+    volumes:
+      - pg_data:/var/lib/postgresql/data
+
+  # --- 2. PHP-FPM (Обработка логики Laravel) ---
+  app:
+    build:
+      context: ./php_web
+      dockerfile: Dockerfile
+    image: custom-laravel-app
+    container_name: iss_app
+    restart: unless-stopped
+    user: appuser
+    volumes:
+      - ./php_web:/var/www/html
+    depends_on:
+      - db
+
+  # --- 3. Nginx (Веб-сервер) ---
+  web:
+    image: nginx:alpine
+    container_name: iss_web
+    restart: unless-stopped
+    ports:
+      - "8000:80"
+    volumes:
+      - ./php_web:/var/www/html
+      - ./services/php-web/nginx.conf:/etc/nginx/conf.d/default.conf
+    depends_on:
+      - app
+
+volumes:
+  pg_data:

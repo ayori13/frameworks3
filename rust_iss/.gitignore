@@ -1,0 +1,22 @@
+Cargo.lock
+target/
+
+# Docker / OS
+.DS_Store
+.idea/
+.vscode/
+Thumbs.db
+
+# Laravel
+/php_web/vendor/
+/php_web/node_modules/
+/php_web/.env # НЕ ДОЛЖЕН БЫТЬ В РЕПОЗИТОРИИ!
+/php_web/storage/*.key
+
+# Rust
+/rust_iss/target/       # Скомпилированные бинарники
+/rust_iss/Cargo.lock    # Можно оставить, но лучше игнорировать
+/rust_iss/.env          # НЕ ДОЛЖЕН БЫТЬ В РЕПОЗИТОРИИ!
+
+# Docker
+.docker/data/           # Папки с данными (Postgres volumes)
